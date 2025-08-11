@@ -1,0 +1,33 @@
+
+
+{% include 'master.html' %}
+
+{% block body %}
+
+<div class="container p-2">
+  <h2>Welcome to, {{ name }}</h2><br>
+  <a href="/create" class="btn btn-primary">Create a Student Form</a>
+  <a href="#" class="btn btn-primary">Create a tweet</a><br><br>
+  <div class="card-body">
+    <div class="card" style="width: 18rem;">
+
+      <img src=# class="card-img-top">
+      <h5 class="card-title p-2">name:{{ name }}</h5>
+      <p class="card-text p-2">email:{{ email }}</p>
+      <div class="added p-2">
+        <a href="#" class="btn btn-primary">Update</a>
+        <a href="#" class="btn btn-danger">Delete</a>
+      </div>
+    </div>
+  </div>
+
+
+
+<div class="uploda_image">
+  <img src="" alt="">
+</div>
+
+</div>
+
+{% endblock %}
+
