@@ -8,9 +8,9 @@
 </head>
 <body>
    <div class="container p-2">
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top mb-4">
         <div class="container-fluid">
-        <a class="navbar-brand" href="#">Student Form</a>
+        <a class="navbar-brand" href="/dash">Student Form</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -20,23 +20,43 @@
                 <a class="nav-link active" aria-current="page" href="/dash">Home</a>
             </li>
             <li class="nav-item">
+                {% if session.user_id %}
                 <a class="nav-link" href="/create">Add Student</a>
+                {% else %}
+                <a class="nav-link" aria-disabled="true">Add Student</a>
+                {% endif %}
             </li>
+
             <li class="nav-item">
                 <a class="nav-link" href="/table">Student List</a>
             </li>
-            </ul>
 
-            <div class="d-flex justify-content-end">
+            <li class="nav-item">
+                <a class="nav-link" href="/tweets">Tweet List</a>
+            </li>
+            </ul>
+            
+            <div class="d-flex justify-content-end gap-3">
+                
+                {% if session.user_id %}
+                <h4 class="fw-bold">Hi, {{ session.user_name }}</h4>
                 <a href="{{ url_for('logout') }}" class="btn btn-danger" onclick="return confirm('Are you sure to logout?')">
                     Logout
                 </a>
+                
+                {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-success">Login</a>
+                {% endif %}
             </div>
 
         </div>
         </div>
     </nav>
    </div>
+{% block content %}
+
+{% endblock %}
+
 </body>
 </html>
 

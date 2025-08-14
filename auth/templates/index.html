@@ -1,0 +1,31 @@
+{% include "master.html" %}
+
+{% block content %}
+<div class="container mt-5">
+
+  <h2>Tweet Create Form </h2>
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+    
+        <div class="mb-3">
+          {{ form.title.label }}
+          {{ form.title(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+          {{ form.comment.label }}
+          {{ form.comment(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+          {{ form.photo(class="form-control") }}
+        </div>
+
+        <button type="submit" class="btn btn-success">Upload</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -2,6 +2,7 @@ from flask_sqlalchemy import SQLAlchemy
 db = SQLAlchemy()
 
 class StudentModel(db.Model):
+
     __tablename__ = "students"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -27,3 +28,11 @@ class StudentModel(db.Model):
         def __repr__(self):
             return f"{self.first_name}:{self.last_name}"
         
+            
+
+
+class Tweet(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(100), nullable=False)
+    comment = db.Column(db.Text, nullable=True)
+    filename = db.Column(db.String(100), nullable=False)
